@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Flexible stability of Z^r in the operator norm"
+  description: >-
+    Almost commuting unitary matrices of size d are, up to a small error, compressions of commuting unitary
+    matrices of size at most (1 + eps) d, with a commutator bound that does not depend on d. Consequently
+    Z^r is flexibly stable in the operator norm for every r, which for r = 3 answers a question of Lubotzky
+    and Salomon.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.OA, math.GR]
+  msc2020: [47A20, 22D10, 46L05]
+
+sources:
+  - title: >-
+      Z^2 is flexibly stable in the operator norm
+    authors:
+      - "Alexander Lubotzky"
+      - "Guy Salomon"
+    id: "arXiv:2607.17578"
+    type: paper
+    location: "https://arxiv.org/abs/2607.17578"
+    relationship: independently-proves
+    note: >-
+      Section 2.4 of version 1 asks whether Z^3 is flexibly stable in the operator norm or only
+      very-flexibly stable. The theorem FlexStab.isFlexiblyStable_int_three answers this: it is flexibly
+      stable. The answer and its proof are not in the paper. The case r = 2 of
+      FlexStab.isFlexiblyStable_int is the main theorem of the paper, proved here by a different argument.
+    author_endorsement: not-contacted
+
+status:
+  scope: >-
+    The dilation theorems for r almost commuting unitary matrices and for m almost commuting self-adjoint
+    contractions, uniformly in the size, and flexible stability of Z^r for every r, are proved. The bounds
+    are qualitative: no rate in terms of the commutator norm is stated. Groups other than Z^r are not
+    treated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated theorems and informal proof"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Reorganization of the proof; Lean definitions, statements, and proofs; literature check;
+        preparation of the Challenge, Solution, and metadata files
+  notes: >-
+    The theorems, the proofs, the Lean code, and this documentation were produced primarily by AI systems
+    at the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    The group Z^r is written as Multiplicative (Fin r -> Z), because representations are homomorphisms
+    into a multiplicative group. Hilbert spaces of finite dimension are the coordinate spaces C^n, and the
+    norm of a matrix is its operator norm. The dimensions d_n of an asymptotic representation are positive
+    and otherwise arbitrary.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system compared the formal definition of flexible stability with that in the paper. No human expert has reviewed
+    the work, and it has not been peer reviewed.
+
+alignment:
+  namespace: FlexStab
+  statements:
+    - source: "Z^r is flexibly stable in the operator norm"
+      lean: FlexStab.isFlexiblyStable_int
+      module: Solution
+      status: proved
+    - source: "Answer to the question on Z^3 in Section 2.4 of arXiv:2607.17578"
+      lean: FlexStab.isFlexiblyStable_int_three
+      module: Solution
+      status: proved
+    - source: "Commuting dilations of almost commuting unitary matrices with small increase of dimension"
+      lean: FlexStab.exists_commuting_dilation
+      module: Solution
+      status: proved
+    - source: "Diagonal dilations of almost commuting self-adjoint contractions with small increase of dimension"
+      lean: FlexStab.exists_diagonal_dilation
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."

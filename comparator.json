@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FlexStab.isFlexiblyStable_int",
+    "FlexStab.isFlexiblyStable_int_three",
+    "FlexStab.exists_commuting_dilation",
+    "FlexStab.exists_diagonal_dilation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
